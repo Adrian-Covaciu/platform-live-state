@@ -1,0 +1,199 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { profile } from "../data/profile";
+---
+
+<Layout title={`${profile.name} | ${profile.role}`}>
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/70">
+    <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-bold text-lg tracking-tight text-white">
+        {profile.name}
+      </a>
+      <div class="hidden sm:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#certifications" class="hover:text-sky-400 transition">Certifications</a>
+        <a href="#projects" class="hover:text-sky-400 transition">GitHub</a>
+        <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
+        <a
+          href={profile.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-16 space-y-24">
+    <!-- Hero Section -->
+    <section class="space-y-6 pt-4">
+      <p class="text-sky-400 font-mono text-sm tracking-wide uppercase">
+        {profile.role}
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+        Hi, I'm {profile.name}.
+      </h1>
+      <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
+        {profile.tagline}
+      </p>
+
+      <!-- Primary CTA Buttons -->
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href={profile.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition"
+        >
+          Connect on LinkedIn ↗
+        </a>
+        <a
+          href={profile.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href={profile.socials.credly}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition"
+        >
+          Credly Badges ↗
+        </a>
+      </div>
+
+      <!-- Tech Stack Pills -->
+      <div class="flex flex-wrap gap-2 pt-4">
+        {profile.skills.map((skill) => (
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-900 border border-slate-800 text-slate-300">
+            {skill}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="space-y-6 scroll-mt-24">
+      <div class="flex items-end justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-2xl font-bold text-white">Certifications</h2>
+        <a
+          href={profile.socials.credly}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm text-sky-400 hover:underline"
+        >
+          View all on Credly →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {profile.certifications.map((cert) => (
+          <a
+            href={cert.badgeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-sky-500/50 transition group"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                  {cert.name}
+                </h3>
+                <p class="text-sm text-slate-400 mt-1">{cert.issuer}</p>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 shrink-0">
+                {cert.date}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- GitHub Repositories Section -->
+    <section id="projects" class="space-y-6 scroll-mt-24">
+      <div class="flex items-end justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-2xl font-bold text-white">GitHub Repositories</h2>
+        <a
+          href={profile.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm text-sky-400 hover:underline"
+        >
+          View GitHub profile →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {profile.repositories.map((repo) => (
+          <a
+            href={repo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-sky-500/50 transition group"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg text-white group-hover:text-sky-400 transition">
+                  {repo.name}
+                </h3>
+                <span class="text-slate-500 group-hover:text-sky-400 text-sm">↗</span>
+              </div>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                {repo.description}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5">
+              {repo.tags.map((tag) => (
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Experience / CV Timeline Section -->
+    <section id="experience" class="space-y-6 scroll-mt-24">
+      <div class="flex items-end justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-2xl font-bold text-white">Experience</h2>
+      </div>
+
+      <div class="space-y-6">
+        {profile.experience.map((job) => (
+          <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <h3 class="font-semibold text-lg text-white">
+                {job.role} <span class="text-sky-400">@ {job.company}</span>
+              </h3>
+              <span class="text-xs font-mono text-slate-400">{job.period}</span>
+            </div>
+            <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+              {job.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/70 py-8 mt-12">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <div class="flex items-center gap-5">
+        <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">LinkedIn</a>
+        <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">GitHub</a>
+        <a href={profile.socials.credly} target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">Credly</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
