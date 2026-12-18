@@ -4,6 +4,11 @@ This is a static Astro site. Its content is maintained in
 [`src/data/profile.ts`](src/data/profile.ts); it does not fetch projects or
 certifications automatically.
 
+The homepage includes About, Experience, Education & Certifications, Skills,
+Projects, Blog, and Contact sections. Certification entries are shown under
+Education & Certifications because no separate education records are currently
+defined. Blog displays an empty state until posts are added.
+
 ## Before publishing
 
 Edit `src/data/profile.ts` and review the following:

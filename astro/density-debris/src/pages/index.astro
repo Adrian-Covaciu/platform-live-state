@@ -1,146 +1,212 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { profile } from "../data/profile";
+
+const monogram = profile.name
+  .split(/\s+/)
+  .map((part) => part[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
 ---
 
 <Layout title={`${profile.name} | ${profile.role}`} description={profile.tagline}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
-    <nav class="wrap navigation" aria-label="Main navigation">
-      <a class="wordmark" href="#top">{profile.name}<span>.</span></a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#certifications">Certifications</a>
-      </div>
+    <nav class="wrap navigation" aria-label="Primary navigation">
+      <a class="wordmark" href="#about" aria-label={`${profile.name} home`}>
+        <span aria-hidden="true">&lt;{monogram}/&gt;</span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation" data-open="false">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main id="top" class="wrap">
-    <section class="hero" aria-labelledby="intro-title">
-      <div class="hero-main">
-        <p class="eyebrow"><span class="accent-mark"></span> {profile.role}</p>
-        <h1 id="intro-title">Hi, I'm<br /><em>{profile.name}.</em></h1>
-        <p class="intro">{profile.tagline}</p>
-        <div class="hero-links">
-          <a class="primary-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
-            Explore my GitHub <span aria-hidden="true">↗</span>
+  <main id="main-content">
+    <section id="about" class="hero wrap" aria-labelledby="intro-title">
+      <p class="terminal-line"><span aria-hidden="true">$</span> ssh {profile.name.toLowerCase().replaceAll(" ", "")}@world</p>
+      <p class="availability"><span aria-hidden="true"></span> Open to new projects</p>
+      <h1 id="intro-title">{profile.name}</h1>
+      <p class="role-line"><span aria-hidden="true">&gt;</span> {profile.role}<span class="cursor" aria-hidden="true">_</span></p>
+      <p class="intro">{profile.tagline}</p>
+      <div class="hero-links">
+        <a class="social-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        {profile.socials.linkedin && (
+          <a class="social-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
           </a>
-          {profile.socials.linkedin ? (
-            <a class="text-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <span class="missing-link">LinkedIn · link needed</span>
-          )}
-        </div>
+        )}
       </div>
-      <aside class="hero-aside" aria-label="Technologies">
-        <p class="eyebrow">Tools of the trade</p>
-        <p class="aside-copy">A few things I work with.</p>
-        <ul class="skills">
-          {profile.skills.map((skill) => <li>{skill}</li>)}
-        </ul>
-      </aside>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">01 / Selected work</p>
-          <h2 id="projects-title">Projects</h2>
+    <div class="wrap content">
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <p class="section-index">01 / Career</p>
+          <h2 id="experience-title">Experience</h2>
         </div>
-        <a class="text-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
-          All on GitHub <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="project-list">
-        {profile.repositories.map((repo, index) => (
-          <article class="project">
-            <span class="project-number">0{index + 1}</span>
-            <div class="project-content">
+        <div class="experience-list">
+          {profile.experience.map((job, index) => (
+            <article class="experience-card">
+              <p class="period">{job.period}</p>
+              <div class="experience-detail">
+                <h3>{job.role}</h3>
+                <p class="company">{job.company}</p>
+                <p class="body-copy">{job.summary}</p>
+                {job.placeholder && <p class="placeholder-note">Example details · update before publishing</p>}
+              </div>
+              <span class="card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="education" class="section" aria-labelledby="education-title">
+        <div class="section-heading">
+          <p class="section-index">02 / Learning</p>
+          <h2 id="education-title">Education <span>&amp;</span> Certifications</h2>
+        </div>
+        <div class="education-list">
+          {profile.certifications.map((cert) => (
+            <article class="education-card">
+              <div>
+                <p class="period">{cert.date} <span>/</span> {cert.issuer}</p>
+                <h3>{cert.name}</h3>
+                {cert.placeholder && <p class="placeholder-note">Example details · verify before publishing</p>}
+              </div>
+              {cert.badgeUrl ? (
+                <a class="text-link" href={cert.badgeUrl} target="_blank" rel="noopener noreferrer">
+                  View credential <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span class="missing-link">Credential link needed</span>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="section-index">03 / Toolkit</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-panel">
+          <p class="terminal-label"><span aria-hidden="true">$</span> cat skills.txt</p>
+          <ul class="skills">
+            {profile.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="section-index">04 / Selected work</p>
+          <h2 id="projects-title">Projects</h2>
+          <a class="text-link section-action" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
+            More on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-grid">
+          {profile.repositories.map((repo, index) => (
+            <article class="project-card">
+              <div class="project-topline">
+                <span class="terminal-label">PROJECT_{String(index + 1).padStart(2, "0")}</span>
+                {repo.url && (
+                  <a class="project-link" href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${repo.name}`}>
+                    ↗
+                  </a>
+                )}
+              </div>
               <h3>{repo.name}</h3>
-              <p>{repo.description}</p>
+              <p class="body-copy">{repo.description}</p>
               <ul class="tags" aria-label="Technologies">
                 {repo.tags.map((tag) => <li>{tag}</li>)}
               </ul>
-            </div>
-            {repo.url ? (
-              <a class="project-link" href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${repo.name} on GitHub`}>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <span class="missing-link">Project link needed</span>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">02 / Background</p>
-          <h2 id="experience-title">Experience</h2>
+              {!repo.url && <span class="missing-link">Project link needed</span>}
+            </article>
+          ))}
         </div>
-      </div>
-      <div class="experience-list">
-        {profile.experience.map((job) => (
-          <article class="experience-row">
-            <p class="period">{job.period}</p>
-            <div>
-              <h3>{job.role}</h3>
-              <p class="company">{job.company}</p>
-              <p class="experience-copy">{job.summary}</p>
-              {job.placeholder && <p class="placeholder-note">Example details · update before publishing</p>}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+      </section>
 
-    <section id="certifications" class="section certifications" aria-labelledby="certifications-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">03 / Credentials</p>
-          <h2 id="certifications-title">Certifications</h2>
+      <section id="blog" class="section" aria-labelledby="blog-title">
+        <div class="section-heading">
+          <p class="section-index">05 / Notes</p>
+          <h2 id="blog-title">Blog</h2>
         </div>
-        {profile.socials.credly ? (
-          <a class="text-link" href={profile.socials.credly} target="_blank" rel="noopener noreferrer">
-            Credly profile <span aria-hidden="true">↗</span>
+        <div class="empty-state">
+          <p class="terminal-label"><span aria-hidden="true">$</span> ls ./posts</p>
+          <p>No posts published yet.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+        <p class="section-index">06 / Get in touch</p>
+        <h2 id="contact-title">Let’s build<br /><span>something useful.</span></h2>
+        <p class="body-copy">Find me on GitHub to explore my work and get in touch.</p>
+        <a class="contact-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        {profile.socials.linkedin && (
+          <a class="contact-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
           </a>
-        ) : (
-          <span class="missing-link">Credly profile · link needed</span>
         )}
-      </div>
-      <div class="certification-list">
-        {profile.certifications.map((cert) => (
-          <article class="certification">
-            <div>
-              <p class="period">{cert.date} / {cert.issuer}</p>
-              <h3>{cert.name}</h3>
-              {cert.placeholder && <p class="placeholder-note">Example details · verify before publishing</p>}
-            </div>
-            {cert.badgeUrl ? (
-              <a class="text-link" href={cert.badgeUrl} target="_blank" rel="noopener noreferrer">
-                View badge <span class="sr-only">for {cert.name}</span><span aria-hidden="true"> ↗</span>
-              </a>
-            ) : (
-              <span class="missing-link">Badge link needed</span>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-content">
+      <a class="wordmark" href="#about" aria-label={`${profile.name} back to top`}>
+        <span aria-hidden="true">&lt;{monogram}/&gt;</span>
+      </a>
       <p>© {new Date().getFullYear()} {profile.name}</p>
-      <div class="footer-links">
-        <a href={profile.socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        {profile.socials.linkedin && <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
-        {profile.socials.credly && <a href={profile.socials.credly} target="_blank" rel="noopener noreferrer">Credly ↗</a>}
-      </div>
+      <a class="back-to-top" href="#about">Back to top ↑</a>
     </div>
   </footer>
 </Layout>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = document.querySelector<HTMLElement>("#primary-navigation");
+
+  if (menuButton && navigation) {
+    document.documentElement.classList.add("js");
+
+    const closeMenu = () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      navigation.dataset.open = "false";
+    };
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.dataset.open = String(!isExpanded);
+    });
+
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+  }
+</script>
