@@ -16,23 +16,23 @@ const certifications: Certification[] = [
   { name: "AI Enablement: Engineering Track: Level I" },
   {
     name: "AWS Certified Solutions Architect Professional",
-    badgeUrl: "https://www.credly.com/earner/earned/badge/902bc894-4910-460e-8aff-c9b99c78369a",
+    badgeUrl: "https://www.credly.com/badges/902bc894-4910-460e-8aff-c9b99c78369a",
   },
   {
     name: "AWS Certified Solutions Architect Associate",
-    badgeUrl: "https://www.credly.com/earner/earned/badge/099c2ff1-79c1-4399-9166-d189e5c1a79b",
+    badgeUrl: "https://www.credly.com/badges/099c2ff1-79c1-4399-9166-d189e5c1a79b",
   },
   {
     name: "AWS Certified SysOps Administrator",
-    badgeUrl: "https://www.credly.com/earner/earned/badge/3640fc4c-ca59-4f5e-8f35-c8dde60b8f95",
+    badgeUrl: "https://www.credly.com/badges/3640fc4c-ca59-4f5e-8f35-c8dde60b8f95",
   },
   {
     name: "CKA: Certified Kubernetes Administrator",
-    badgeUrl: "https://www.credly.com/earner/earned/badge/60c009d4-ddd4-432c-b15f-2eac99b01fa0",
+    badgeUrl: "https://www.credly.com/badges/60c009d4-ddd4-432c-b15f-2eac99b01fa0",
   },
   {
     name: "Oracle Cloud Infrastructure Foundations",
-    badgeUrl: "https://www.credly.com/earner/earned/badge/2ffa415a-0adb-4b4f-9c3d-7a480b7eaf28",
+    badgeUrl: "https://www.credly.com/badges/2ffa415a-0adb-4b4f-9c3d-7a480b7eaf28",
   },
   { name: "GCP Certified Associate Cloud Engineer" },
 ];
