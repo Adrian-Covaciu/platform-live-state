@@ -1,1 +1,365 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #252820;
+  background: #f5f3ed;
+  font-synthesis: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  color: #fff;
+  background: #9c492d;
+}
+
+a:focus-visible {
+  outline: 2px solid #9c492d;
+  outline-offset: 5px;
+}
+
+.wrap {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid #d5d3c9;
+}
+
+.navigation {
+  min-height: 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.wordmark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: #a64e30;
+}
+
+.nav-links, .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  font-size: 0.8rem;
+}
+
+.nav-links a, .footer-links a {
+  text-decoration: none;
+}
+
+.nav-links a:hover, .footer-links a:hover, .text-link:hover {
+  color: #a64e30;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 5rem;
+  align-items: end;
+  padding-block: 8rem 7rem;
+}
+
+.eyebrow, .period, .project-number, .placeholder-note, .missing-link {
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow {
+  color: #9c492d;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.accent-mark {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  margin: 0 0.6rem 0.25rem 0;
+  background: currentColor;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+
+h1 {
+  margin-top: 2rem;
+  font-size: clamp(3.75rem, 7.7vw, 7rem);
+  line-height: 0.99;
+}
+
+h1 em {
+  color: #9c492d;
+  font-weight: 400;
+}
+
+.intro {
+  max-width: 37rem;
+  margin-top: 2rem;
+  color: #55594f;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.hero-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.2rem;
+  color: #f5f3ed;
+  background: #272b23;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: #9c492d;
+}
+
+.text-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-aside {
+  padding-top: 1.1rem;
+  border-top: 1px solid #a6a99d;
+}
+
+.aside-copy {
+  margin-top: 0.8rem;
+  color: #55594f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+}
+
+.skills, .tags {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.skills {
+  gap: 0.45rem 0;
+  margin: 1.3rem 0 0;
+  color: #55594f;
+  font-size: 0.78rem;
+}
+
+.skills li:not(:last-child)::after {
+  content: "/";
+  padding-inline: 0.55rem;
+  color: #aaa99f;
+}
+
+.section {
+  padding: 4.5rem 0 1rem;
+  scroll-margin-top: 1rem;
+  border-top: 1px solid #a6a99d;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.project, .experience-row, .certification {
+  border-top: 1px solid #d5d3c9;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.project-number, .period {
+  color: #777b70;
+}
+
+.project-content > p, .experience-copy {
+  max-width: 42rem;
+  margin-top: 0.75rem;
+  color: #55594f;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.tags {
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  color: #9c492d;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.project-link {
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: #9c492d;
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.company {
+  margin-top: 0.35rem;
+  color: #9c492d;
+  font-size: 0.85rem;
+}
+
+.placeholder-note, .missing-link {
+  color: #81533f;
+  line-height: 1.5;
+}
+
+.placeholder-note {
+  margin-top: 0.8rem;
+}
+
+.certification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+}
+
+.certification h3 {
+  margin-top: 0.6rem;
+}
+
+.certifications {
+  margin-bottom: 6rem;
+}
+
+.site-footer {
+  padding-block: 2rem;
+  color: #d7d9d0;
+  background: #272b23;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 1.3rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 5rem;
+  }
+
+  .hero-aside {
+    max-width: 25rem;
+  }
+
+  .section {
+    padding-top: 3.5rem;
+  }
+
+  .section-heading, .certification {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .project {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .project > :last-child {
+    grid-column: 2;
+  }
+
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .footer-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

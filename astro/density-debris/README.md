@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# Adrian Covaciu's portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+This is a static Astro site. Its content is maintained in
+[`src/data/profile.ts`](src/data/profile.ts); it does not fetch projects or
+certifications automatically.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Before publishing
 
-## 🚀 Project Structure
+Edit `src/data/profile.ts` and review the following:
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Profile:** confirm `name`, `role`, `tagline`, and the `skills` list.
+- **LinkedIn:** set `socials.linkedin` to your full profile URL.
+- **GitHub:** confirm `socials.github` and the `platform-live-state` repository URL.
+- **Credly:** set `socials.credly` to your profile URL. Set each certification's
+  `badgeUrl` to its individual badge URL.
+- **Certifications:** verify the names, issuers, and dates. These are currently
+  example details; set `placeholder` to `false` on each entry only after
+  confirming it, or remove the entry.
+- **Projects:** add the actual Hivebox repository URL, or remove that entry.
+  Review both descriptions and technology tags. Add or remove project entries
+  as appropriate.
+- **Experience:** replace the example roles, companies, periods, and summaries
+  with your own. Set `placeholder` to `false` on each completed entry, or remove
+  the entry.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Empty links appear on the page as a reminder rather than directing visitors to a
+placeholder address. Entries marked `placeholder: true` remain visible with a
+notice until you update them.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The page title is built from `name` and `role`, and the description for search
+engines comes from `tagline`. The favicon is
+[`public/favicon.svg`](public/favicon.svg); replace it if you change the
+initials or want your own branding.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Running and publishing
 
-Any static assets, like images, can be placed in the `public/` directory.
+The project requires the Node.js version specified in `package.json`. From this
+directory, install dependencies with `npm install`, start a local server with
+`npm run dev`, and create the static site with `npm run build`. The generated
+site is in `dist/`; upload that directory to a static hosting provider or
+configure the provider to run the build and publish `dist/`.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Choose a domain and configure it with your hosting provider if you want a
+custom address. No hosting provider, domain, or deployment pipeline is
+configured by this project. If publishing under a URL subpath rather than the
+domain root, configure Astro's `base` in
+[`astro.config.mjs`](astro.config.mjs) to match that subpath.

@@ -2,11 +2,11 @@ export const profile = {
   name: "Adrian Covaciu",
   role: "Cloud & Platform Engineer",
   tagline:
-    "Building resilient cloud infrastructure, Kubernetes platforms, and automated DevOps workflows.",
+    "I work on cloud infrastructure, Kubernetes platforms, and the automation that keeps them running.",
   socials: {
-    linkedin: "https://www.linkedin.com/in/your-profile/",
+    linkedin: "",
     github: "https://github.com/Adrian-Covaciu",
-    credly: "https://www.credly.com/users/your-profile",
+    credly: "",
   },
   skills: [
     "AWS",
@@ -24,13 +24,15 @@ export const profile = {
       name: "Certified Kubernetes Administrator (CKA)",
       issuer: "Cloud Native Computing Foundation",
       date: "2025",
-      badgeUrl: "https://www.credly.com/users/your-profile",
+      badgeUrl: "",
+      placeholder: true,
     },
     {
       name: "AWS Certified Solutions Architect",
       issuer: "Amazon Web Services",
       date: "2024",
-      badgeUrl: "https://www.credly.com/users/your-profile",
+      badgeUrl: "",
+      placeholder: true,
     },
   ],
   repositories: [
@@ -45,7 +47,7 @@ export const profile = {
       name: "Hivebox",
       description:
         "Cloud-native project following DevOps best practices, CI/CD pipelines, and containerized deployments.",
-      url: "https://github.com/Adrian-Covaciu",
+      url: "",
       tags: ["Docker", "CI/CD", "Python", "DevOps"],
     },
   ],
@@ -56,6 +58,7 @@ export const profile = {
       period: "2023 – Present",
       summary:
         "Designing multi-account AWS architectures, container security policies, and infrastructure as code with Terraform.",
+      placeholder: true,
     },
     {
       role: "Previous Role",
@@ -63,6 +66,7 @@ export const profile = {
       period: "2020 – 2023",
       summary:
         "Automated deployment pipelines, managed Linux & Kubernetes workloads, and built monitoring dashboards.",
+      placeholder: true,
     },
   ],
 };
