@@ -227,17 +227,12 @@ p {
 }
 
 h1 {
-  max-width: 12ch;
   margin-top: 2.1rem;
   font-size: clamp(4.25rem, 13vw, 9.5rem);
   font-weight: 750;
   letter-spacing: -0.075em;
   line-height: 0.98;
   overflow-wrap: anywhere;
-}
-
-.name-accent {
-  color: var(--green);
 }
 
 .role-line {
