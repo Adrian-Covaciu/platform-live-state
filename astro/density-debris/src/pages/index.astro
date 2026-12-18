@@ -229,9 +229,9 @@ const familyName = nameParts.join(" ");
     profile.roleTitles.length > 1 &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
-    const scrambleCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    const scrambleDuration = 700;
-    const titlePause = 2500;
+    const scrambleCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijlmnopqrstuvwxyz0123456789!@#$%";
+    const scrambleDuration = 1200;
+    const titlePause = 1500;
     let titleIndex = 0;
 
     const showNextTitle = () => {
