@@ -12,8 +12,7 @@ are added.
 
 Edit `src/data/profile.ts` and review the following:
 
-- **Profile:** confirm `name`, `role`, `tagline`, `location`, and the `skills`
-  list.
+- **Profile:** confirm `name`, `role`, `tagline`, and the `skills` list.
 - **Animated roles:** review `roleTitles`; the first entry is shown without animation for visitors who prefer reduced motion.
 - **Contact:** confirm `socials.email` and `socials.homepage`; add a LinkedIn
   profile URL if desired.

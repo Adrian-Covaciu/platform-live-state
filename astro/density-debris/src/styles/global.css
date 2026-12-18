@@ -118,6 +118,14 @@ button {
   color: var(--green);
 }
 
+.nav-links a[aria-current="location"] {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.65rem;
+}
+
 .menu-toggle {
   display: none;
   width: 2.75rem;
@@ -179,7 +187,6 @@ button {
 .terminal-label,
 .section-index,
 .period,
-.placeholder-note,
 .missing-link {
   font-family: var(--mono);
   font-size: 0.77rem;
@@ -229,6 +236,10 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.name-accent {
+  color: var(--green);
+}
+
 .role-line {
   margin-top: 1.5rem;
   color: var(--muted);
@@ -270,11 +281,21 @@ h1 {
   text-decoration: none;
 }
 
+.wordmark-initials {
+  color: var(--text);
+}
+
 .social-link,
 .contact-link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+}
+
+.link-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
 }
 
 .social-link:hover,
@@ -372,7 +393,6 @@ h3 {
   font-size: 0.8rem;
 }
 
-.placeholder-note,
 .missing-link {
   display: block;
   margin-top: 0.8rem;

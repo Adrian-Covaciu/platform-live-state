@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SocialLink from "../components/SocialLink.astro";
 import { profile } from "../data/profile";
 
 const monogram = profile.name
@@ -8,6 +9,9 @@ const monogram = profile.name
   .join("")
   .slice(0, 2)
   .toUpperCase();
+const nameParts = profile.name.split(/\s+/);
+const firstName = nameParts.shift() ?? profile.name;
+const familyName = nameParts.join(" ");
 ---
 
 <Layout title={`${profile.name} | ${profile.role}`} description={profile.tagline}>
@@ -15,7 +19,9 @@ const monogram = profile.name
   <header class="site-header">
     <nav class="wrap navigation" aria-label="Primary navigation">
       <a class="wordmark" href="#about" aria-label={`${profile.name} home`}>
-        <span aria-hidden="true">&lt;{monogram}/&gt;</span>
+        <span aria-hidden="true">
+          <span class="wordmark-bracket">&lt;</span><span class="wordmark-initials">{monogram}</span><span class="wordmark-bracket">/&gt;</span>
+        </span>
       </a>
       <button
         class="menu-toggle"
@@ -29,7 +35,7 @@ const monogram = profile.name
         <span></span>
       </button>
       <ul class="nav-links" id="primary-navigation" data-open="false">
-        <li><a href="#about">About</a></li>
+        <li><a href="#about" aria-current="location">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -43,8 +49,11 @@ const monogram = profile.name
   <main id="main-content">
     <section id="about" class="hero wrap" aria-labelledby="intro-title">
       <p class="terminal-line"><span aria-hidden="true">$</span> ssh {profile.name.toLowerCase().replaceAll(" ", "")}@world</p>
-      <p class="availability"><span aria-hidden="true"></span> {profile.location}</p>
-      <h1 id="intro-title">{profile.name}</h1>
+      <p class="availability"><span aria-hidden="true"></span> Open to new projects</p>
+      <h1 id="intro-title">
+        <span>{firstName}</span><br />
+        <span class="name-accent">{familyName}</span>
+      </h1>
       <p class="role-line">
         <span aria-hidden="true">&gt;</span>
         <span class="role-value" aria-live="off">{profile.roleTitles[0]}</span>
@@ -52,20 +61,10 @@ const monogram = profile.name
       </p>
       <p class="intro">{profile.tagline}</p>
       <div class="hero-links">
-        <a class="social-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
-        <a class="social-link" href={`mailto:${profile.socials.email}`}>
-          Email <span aria-hidden="true">↗</span>
-        </a>
-        <a class="social-link" href={profile.socials.homepage} target="_blank" rel="noopener noreferrer">
-          Website <span aria-hidden="true">↗</span>
-        </a>
-        {profile.socials.linkedin && (
-          <a class="social-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-        )}
+        <SocialLink variant="social" icon="github" label="GitHub" href={profile.socials.github} external />
+        <SocialLink variant="social" icon="linkedin" label="LinkedIn" href={profile.socials.linkedin} external />
+        <SocialLink variant="social" icon="email" label="Email" href={`mailto:${profile.socials.email}`} />
+        <SocialLink variant="social" icon="cloud" label="Cloud Lab" href={profile.socials.homepage} external />
       </div>
     </section>
 
@@ -178,20 +177,10 @@ const monogram = profile.name
         <p class="section-index">06 / Get in touch</p>
         <h2 id="contact-title">Let’s build<br /><span>something useful.</span></h2>
         <p class="body-copy">I build reliable infrastructure and platform workflows. Get in touch or explore my work.</p>
-        <a class="contact-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
-        <a class="contact-link" href={`mailto:${profile.socials.email}`}>
-          Email <span aria-hidden="true">↗</span>
-        </a>
-        <a class="contact-link" href={profile.socials.homepage} target="_blank" rel="noopener noreferrer">
-          Website <span aria-hidden="true">↗</span>
-        </a>
-        {profile.socials.linkedin && (
-          <a class="contact-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-        )}
+        <SocialLink variant="contact" icon="github" label="GitHub" href={profile.socials.github} external />
+        <SocialLink variant="contact" icon="linkedin" label="LinkedIn" href={profile.socials.linkedin} external />
+        <SocialLink variant="contact" icon="email" label="Email" href={`mailto:${profile.socials.email}`} />
+        <SocialLink variant="contact" icon="cloud" label="Cloud Lab" href={profile.socials.homepage} external />
       </section>
     </div>
   </main>
@@ -199,7 +188,9 @@ const monogram = profile.name
   <footer class="site-footer">
     <div class="wrap footer-content">
       <a class="wordmark" href="#about" aria-label={`${profile.name} back to top`}>
-        <span aria-hidden="true">&lt;{monogram}/&gt;</span>
+        <span aria-hidden="true">
+          <span class="wordmark-bracket">&lt;</span><span class="wordmark-initials">{monogram}</span><span class="wordmark-bracket">/&gt;</span>
+        </span>
       </a>
       <p>© {new Date().getFullYear()} {profile.name}</p>
       <a class="back-to-top" href="#about">Back to top ↑</a>

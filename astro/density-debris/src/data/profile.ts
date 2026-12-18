@@ -77,11 +77,10 @@ export const profile = {
     "AWS & Kubernetes Certified Engineer",
     "DevOps",
   ],
-  location: "Timisoara, Romania",
   tagline:
-    "I build reliable, automated infrastructure and internal platform workflows that help teams ship software consistently, with experience across IaC, Kubernetes, CI/CD, observability, and cloud security.",
+    "I work on cloud infrastructure, Kubernetes platforms, and the automation that keeps them running.",
   socials: {
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/adrian-covaciu",
     github: "https://github.com/Adrian-Covaciu",
     credly: "",
     email: "covaciuadrian96@gmail.com",
