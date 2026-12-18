@@ -14,11 +14,26 @@ interface Experience {
 
 const certifications: Certification[] = [
   { name: "AI Enablement: Engineering Track: Level I" },
-  { name: "AWS Certified Solutions Architect Professional" },
-  { name: "AWS Certified Solutions Architect Associate" },
-  { name: "AWS Certified SysOps Administrator" },
-  { name: "CKA: Certified Kubernetes Administrator" },
-  { name: "Oracle Cloud Infrastructure Foundations" },
+  {
+    name: "AWS Certified Solutions Architect Professional",
+    badgeUrl: "https://www.credly.com/earner/earned/badge/902bc894-4910-460e-8aff-c9b99c78369a",
+  },
+  {
+    name: "AWS Certified Solutions Architect Associate",
+    badgeUrl: "https://www.credly.com/earner/earned/badge/099c2ff1-79c1-4399-9166-d189e5c1a79b",
+  },
+  {
+    name: "AWS Certified SysOps Administrator",
+    badgeUrl: "https://www.credly.com/earner/earned/badge/3640fc4c-ca59-4f5e-8f35-c8dde60b8f95",
+  },
+  {
+    name: "CKA: Certified Kubernetes Administrator",
+    badgeUrl: "https://www.credly.com/earner/earned/badge/60c009d4-ddd4-432c-b15f-2eac99b01fa0",
+  },
+  {
+    name: "Oracle Cloud Infrastructure Foundations",
+    badgeUrl: "https://www.credly.com/earner/earned/badge/2ffa415a-0adb-4b4f-9c3d-7a480b7eaf28",
+  },
   { name: "GCP Certified Associate Cloud Engineer" },
 ];
 
@@ -88,7 +103,6 @@ export const profile = {
   },
   skills: [
     "AWS",
-    "Azure",
     "Linux",
     "Kubernetes",
     "ArgoCD",
@@ -97,8 +111,6 @@ export const profile = {
     "Docker",
     "Terraform",
     "GitHub Actions",
-    "GitLab CI",
-    "Azure DevOps",
     "Grafana",
     "Prometheus",
     "Wiz",
@@ -117,11 +129,18 @@ export const profile = {
       tags: ["Kubernetes", "ArgoCD", "Kyverno", "Grafana"],
     },
     {
-      name: "Hivebox",
+      name: "platform-desired-state",
       description:
-        "Cloud-native project following DevOps best practices, CI/CD pipelines, and containerized deployments.",
-      url: "",
-      tags: ["Docker", "CI/CD", "Python", "DevOps"],
+        "Self-service Kubernetes app deployment with a Python generator that turns declarative service definitions into validated cluster resources.",
+      url: "https://github.com/Adrian-Covaciu/platform-desired-state",
+      tags: ["Kubernetes", "Python", "YAML", "Pydantic"],
+    },
+    {
+      name: "homelab",
+      description:
+        "Raspberry Pi K3s homelab managed with FluxCD, hosting a personal homepage with segmented networking and observability.",
+      url: "https://github.com/Adrian-Covaciu/homelab",
+      tags: ["K3s", "FluxCD", "Raspberry Pi", "Grafana", "Prometheus"],
     },
   ],
   experience,

@@ -40,7 +40,6 @@ const familyName = nameParts.join(" ");
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#blog">Blog</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -145,42 +144,30 @@ const familyName = nameParts.join(" ");
             <article class="project-card">
               <div class="project-topline">
                 <span class="terminal-label">PROJECT_{String(index + 1).padStart(2, "0")}</span>
-                {repo.url && (
-                  <a class="project-link" href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${repo.name}`}>
-                    ↗
-                  </a>
-                )}
               </div>
               <h3>{repo.name}</h3>
               <p class="body-copy">{repo.description}</p>
               <ul class="tags" aria-label="Technologies">
                 {repo.tags.map((tag) => <li>{tag}</li>)}
               </ul>
-              {!repo.url && <span class="missing-link">Project link needed</span>}
+              {repo.url ? (
+                <a class="repo-button" href={repo.url} target="_blank" rel="noopener noreferrer">
+                  View repository <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span class="missing-link">Project link needed</span>
+              )}
             </article>
           ))}
         </div>
       </section>
 
-      <section id="blog" class="section" aria-labelledby="blog-title">
-        <div class="section-heading">
-          <p class="section-index">05 / Notes</p>
-          <h2 id="blog-title">Blog</h2>
-        </div>
-        <div class="empty-state">
-          <p class="terminal-label"><span aria-hidden="true">$</span> ls ./posts</p>
-          <p>No posts published yet.</p>
-        </div>
-      </section>
-
       <section id="contact" class="section contact-section" aria-labelledby="contact-title">
-        <p class="section-index">06 / Get in touch</p>
+        <p class="section-index">05 / Get in touch</p>
         <h2 id="contact-title">Let’s build<br /><span>something useful.</span></h2>
         <p class="body-copy">I build reliable infrastructure and platform workflows. Get in touch or explore my work.</p>
-        <SocialLink variant="contact" icon="github" label="GitHub" href={profile.socials.github} external />
         <SocialLink variant="contact" icon="linkedin" label="LinkedIn" href={profile.socials.linkedin} external />
         <SocialLink variant="contact" icon="email" label="Email" href={`mailto:${profile.socials.email}`} />
-        <SocialLink variant="contact" icon="cloud" label="Cloud Lab" href={profile.socials.homepage} external />
       </section>
     </div>
   </main>
@@ -193,6 +180,7 @@ const familyName = nameParts.join(" ");
         </span>
       </a>
       <p>© {new Date().getFullYear()} {profile.name}</p>
+      <p class="built-with">Built with <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a></p>
       <a class="back-to-top" href="#about">Back to top ↑</a>
     </div>
   </footer>
@@ -208,6 +196,20 @@ const familyName = nameParts.join(" ");
   if (menuButton && navigation) {
     document.documentElement.classList.add("js");
 
+    const sectionLinks = Array.from(
+      navigation.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
+    );
+
+    const setActiveLink = (hash: string) => {
+      sectionLinks.forEach((link) => {
+        if (link.hash === hash) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
     const closeMenu = () => {
       menuButton.setAttribute("aria-expanded", "false");
       navigation.dataset.open = "false";
@@ -219,9 +221,30 @@ const familyName = nameParts.join(" ");
       navigation.dataset.open = String(!isExpanded);
     });
 
-    navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+    sectionLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        closeMenu();
+        setActiveLink(link.hash);
+      });
     });
+
+    const sections = sectionLinks
+      .map((link) => document.querySelector<HTMLElement>(link.hash))
+      .filter((section): section is HTMLElement => section !== null);
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const currentSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+        if (currentSection) {
+          setActiveLink(`#${currentSection.target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
   }
 
   if (

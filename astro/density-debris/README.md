@@ -5,8 +5,7 @@ This is a static Astro site. Its content is maintained in
 certifications automatically.
 
 The homepage includes About, Experience, Certifications & Training, Skills,
-Projects, Blog, and Contact sections. Blog displays an empty state until posts
-are added.
+Projects, and Contact sections.
 
 ## Before publishing
 
@@ -17,11 +16,11 @@ Edit `src/data/profile.ts` and review the following:
 - **Contact:** confirm `socials.email` and `socials.homepage`; add a LinkedIn
   profile URL if desired.
 - **GitHub:** confirm `socials.github` and the `platform-live-state` repository URL.
-- **Certifications and training:** review the names. The CV does not include
-  dates, issuers, or credential links; add them only when verified.
-- **Projects:** add the actual Hivebox repository URL, or remove that entry.
-  Review both descriptions and technology tags. Add or remove project entries
-  as appropriate.
+- **Certifications and training:** review the names. Dates and issuers are not
+  listed in the CV; add them only when verified. Set `badgeUrl` for each
+  certification with a credential page.
+- **Projects:** confirm the repository URLs, descriptions, and technology tags.
+  Add or remove project entries as appropriate.
 - **Experience:** verify the roles, companies, periods, and summaries against
   your records before publishing.
 
