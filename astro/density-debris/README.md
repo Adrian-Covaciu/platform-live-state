@@ -4,34 +4,30 @@ This is a static Astro site. Its content is maintained in
 [`src/data/profile.ts`](src/data/profile.ts); it does not fetch projects or
 certifications automatically.
 
-The homepage includes About, Experience, Education & Certifications, Skills,
-Projects, Blog, and Contact sections. Certification entries are shown under
-Education & Certifications because no separate education records are currently
-defined. Blog displays an empty state until posts are added.
+The homepage includes About, Experience, Certifications & Training, Skills,
+Projects, Blog, and Contact sections. Blog displays an empty state until posts
+are added.
 
 ## Before publishing
 
 Edit `src/data/profile.ts` and review the following:
 
-- **Profile:** confirm `name`, `role`, `tagline`, and the `skills` list.
+- **Profile:** confirm `name`, `role`, `tagline`, `location`, and the `skills`
+  list.
 - **Animated roles:** review `roleTitles`; the first entry is shown without animation for visitors who prefer reduced motion.
-- **LinkedIn:** set `socials.linkedin` to your full profile URL.
+- **Contact:** confirm `socials.email` and `socials.homepage`; add a LinkedIn
+  profile URL if desired.
 - **GitHub:** confirm `socials.github` and the `platform-live-state` repository URL.
-- **Credly:** set `socials.credly` to your profile URL. Set each certification's
-  `badgeUrl` to its individual badge URL.
-- **Certifications:** verify the names, issuers, and dates. These are currently
-  example details; set `placeholder` to `false` on each entry only after
-  confirming it, or remove the entry.
+- **Certifications and training:** review the names. The CV does not include
+  dates, issuers, or credential links; add them only when verified.
 - **Projects:** add the actual Hivebox repository URL, or remove that entry.
   Review both descriptions and technology tags. Add or remove project entries
   as appropriate.
-- **Experience:** replace the example roles, companies, periods, and summaries
-  with your own. Set `placeholder` to `false` on each completed entry, or remove
-  the entry.
+- **Experience:** verify the roles, companies, periods, and summaries against
+  your records before publishing.
 
-Empty links appear on the page as a reminder rather than directing visitors to a
-placeholder address. Entries marked `placeholder: true` remain visible with a
-notice until you update them.
+Empty project links appear on the page as a reminder rather than directing
+visitors to a placeholder address.
 
 The page title is built from `name` and `role`, and the description for search
 engines comes from `tagline`. The favicon is
