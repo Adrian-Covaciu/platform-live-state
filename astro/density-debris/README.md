@@ -14,6 +14,7 @@ defined. Blog displays an empty state until posts are added.
 Edit `src/data/profile.ts` and review the following:
 
 - **Profile:** confirm `name`, `role`, `tagline`, and the `skills` list.
+- **Animated roles:** review `roleTitles`; the first entry is shown without animation for visitors who prefer reduced motion.
 - **LinkedIn:** set `socials.linkedin` to your full profile URL.
 - **GitHub:** confirm `socials.github` and the `platform-live-state` repository URL.
 - **Credly:** set `socials.credly` to your profile URL. Set each certification's

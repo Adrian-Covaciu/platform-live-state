@@ -1,6 +1,11 @@
 export const profile = {
   name: "Adrian Covaciu",
   role: "Cloud & Platform Engineer",
+  roleTitles: [
+    "Cloud & Platform Engineer",
+    "AWS & Kubernetes Certified Engineer",
+    "DevOps",
+  ],
   tagline:
     "I work on cloud infrastructure, Kubernetes platforms, and the automation that keeps them running.",
   socials: {

@@ -45,7 +45,11 @@ const monogram = profile.name
       <p class="terminal-line"><span aria-hidden="true">$</span> ssh {profile.name.toLowerCase().replaceAll(" ", "")}@world</p>
       <p class="availability"><span aria-hidden="true"></span> Open to new projects</p>
       <h1 id="intro-title">{profile.name}</h1>
-      <p class="role-line"><span aria-hidden="true">&gt;</span> {profile.role}<span class="cursor" aria-hidden="true">_</span></p>
+      <p class="role-line">
+        <span aria-hidden="true">&gt;</span>
+        <span class="role-value" aria-live="off">{profile.roleTitles[0]}</span>
+        <span class="cursor" aria-hidden="true">_</span>
+      </p>
       <p class="intro">{profile.tagline}</p>
       <div class="hero-links">
         <a class="social-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
@@ -188,8 +192,11 @@ const monogram = profile.name
 </Layout>
 
 <script>
+  import { profile } from "../data/profile";
+
   const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const navigation = document.querySelector<HTMLElement>("#primary-navigation");
+  const roleValue = document.querySelector<HTMLElement>(".role-value");
 
   if (menuButton && navigation) {
     document.documentElement.classList.add("js");
@@ -208,5 +215,47 @@ const monogram = profile.name
     navigation.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
+  }
+
+  if (
+    roleValue &&
+    profile.roleTitles.length > 1 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const scrambleCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const scrambleDuration = 700;
+    const titlePause = 2500;
+    let titleIndex = 0;
+
+    const showNextTitle = () => {
+      titleIndex = (titleIndex + 1) % profile.roleTitles.length;
+      const nextTitle = profile.roleTitles[titleIndex];
+      const startedAt = performance.now();
+
+      const updateTitle = (now: number) => {
+        const progress = Math.min((now - startedAt) / scrambleDuration, 1);
+        const revealedCharacters = Math.floor(progress * nextTitle.length);
+
+        roleValue.textContent = Array.from(nextTitle, (character, index) => {
+          if (index < revealedCharacters || /[\s&]/u.test(character)) {
+            return character;
+          }
+
+          const randomIndex = Math.floor(Math.random() * scrambleCharacters.length);
+          return scrambleCharacters[randomIndex] ?? character;
+        }).join("");
+
+        if (progress < 1) {
+          requestAnimationFrame(updateTitle);
+        } else {
+          roleValue.textContent = nextTitle;
+          window.setTimeout(showNextTitle, titlePause);
+        }
+      };
+
+      requestAnimationFrame(updateTitle);
+    };
+
+    window.setTimeout(showNextTitle, titlePause);
   }
 </script>
