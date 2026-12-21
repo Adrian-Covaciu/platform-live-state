@@ -117,7 +117,7 @@ export const profile = {
       category: "Containers & GitOps",
       items: ["Kubernetes", "ArgoCD", "FluxCD", "Helm", "Docker"],
     },
-    { category: "IaC & CI/CD", items: ["Terraform", "GitHub Actions"] },
+    { category: "IaC & CI/CD", items: ["Terraform", "GitHub Actions", "Azure DevOps", "GitLab"] },
     {
       category: "Observability & Security",
       items: ["Grafana", "Prometheus", "Wiz", "New Relic", "Kyverno"],
