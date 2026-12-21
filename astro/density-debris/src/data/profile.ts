@@ -10,6 +10,7 @@ interface Experience {
   company: string;
   period: string;
   summary: string;
+  technologies: string[];
 }
 
 const certifications: Certification[] = [
@@ -37,7 +38,11 @@ const certifications: Certification[] = [
   { name: "GCP Certified Associate Cloud Engineer" },
 ];
 
-const trainings = ["Red Hat 124", "Python Fundamentals", "CCNA Module 1"];
+const trainings = [
+  { name: "Red Hat 124", icon: "redhat.svg" },
+  { name: "Python Fundamentals", icon: "python.svg" },
+  { name: "CCNA Module 1", icon: "network.svg" },
+];
 
 const experience: Experience[] = [
   {
@@ -46,6 +51,7 @@ const experience: Experience[] = [
     period: "Apr 2026 – Present",
     summary:
       "Contributed to an internal developer platform that turns declarative YAML service and environment definitions into generated cdk8s/cdktf infrastructure. Added Kubernetes RBAC for QA, GitHub Actions release freezes aligned to client windows, and reusable Terraform modules for Datadog dashboards and alerts.",
+    technologies: ["Kubernetes", "Python", "Terraform", "GitHub Actions", "ArgoCD"],
   },
   {
     role: "DevOps",
@@ -53,6 +59,7 @@ const experience: Experience[] = [
     period: "Dec 2023 – Apr 2026",
     summary:
       "Built an Azure DevOps pipeline for a Flutter app across Apple App Store, Google Play, and Firebase. Delivered AWS API Gateway/Lambda authentication for Sentry, managed EKS with FluxCD, Helm, and Terraform, and automated Aurora replica lifecycle for analytics. Configured monitoring and remediated least-privilege findings from Wiz scans.",
+    technologies: ["AWS", "FluxCD", "Kubernetes", "Terraform", "Grafana", "Prometheus", "Wiz", "GitLab", "Azure DevOps"],
   },
   {
     role: "DevOps",
@@ -60,6 +67,7 @@ const experience: Experience[] = [
     period: "Nov 2021 – Dec 2023",
     summary:
       "Supported AWS-to-Azure migration, including S3 data transfers to Azure Blob Storage with Data Factory. Managed Azure resources and AKS with Helm and Terraform, set up New Relic and Grafana/Prometheus monitoring, hardened containers with Snyk and Microsoft Defender, and automated on-premises GitHub Actions runners.",
+    technologies: ["AWS", "Azure", "Helm", "Terraform", "New Relic", "Grafana", "Prometheus", "Azure DevOps"],
   },
   {
     role: "Cloud Infrastructure Support",
@@ -67,6 +75,7 @@ const experience: Experience[] = [
     period: "Dec 2020 – Nov 2021",
     summary:
       "Supported implementation and troubleshooting of VPN, compute, and storage resources; assisted with Oracle Kubernetes Engine operations and developed Terraform modules.",
+    technologies: ["Oracle Cloud Infrastructure", "Kubernetes", "Terraform"],
   },
   {
     role: "Backup Administrator",
@@ -74,6 +83,7 @@ const experience: Experience[] = [
     period: "Oct 2018 – Dec 2020",
     summary:
       "Maintained Linux servers, created backup schedules, and automated daily operations with Bash and Python.",
+    technologies: ["Linux", "Bash", "Python", "Dell Avamar", "Dell Networker"],
   },
   {
     role: "Junior Programmer",
@@ -81,6 +91,7 @@ const experience: Experience[] = [
     period: "Mar 2018 – Oct 2018",
     summary:
       "Developed and tested Visual Basic features for an accounting application and provided technical support to customers.",
+    technologies: ["Visual Basic", "MSSQL"],
   },
 ];
 
@@ -101,21 +112,17 @@ export const profile = {
     homepage: "https://homepage.acovaciu.com",
   },
   skills: [
-    "AWS",
-    "Linux",
-    "Kubernetes",
-    "ArgoCD",
-    "FluxCD",
-    "Helm",
-    "Docker",
-    "Terraform",
-    "GitHub Actions",
-    "Grafana",
-    "Prometheus",
-    "Wiz",
-    "New Relic",
-    "Python",
-    "Kyverno",
+    { category: "Cloud & OS", items: ["AWS", "Linux"] },
+    {
+      category: "Containers & GitOps",
+      items: ["Kubernetes", "ArgoCD", "FluxCD", "Helm", "Docker"],
+    },
+    { category: "IaC & CI/CD", items: ["Terraform", "GitHub Actions"] },
+    {
+      category: "Observability & Security",
+      items: ["Grafana", "Prometheus", "Wiz", "New Relic", "Kyverno"],
+    },
+    { category: "Programming", items: ["Python"] },
   ],
   certifications,
   trainings,

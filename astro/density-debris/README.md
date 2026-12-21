@@ -11,18 +11,20 @@ Projects, and Contact sections.
 
 Edit `src/data/profile.ts` and review the following:
 
-- **Profile:** confirm `name`, `role`, `tagline`, and the `skills` list.
+- **Profile:** confirm `name`, `role`, `tagline`, and the grouped `skills` lists.
 - **Animated roles:** review `roleTitles`; the first entry is shown without animation for visitors who prefer reduced motion.
 - **Contact:** confirm `socials.email` and `socials.homepage`; add a LinkedIn
   profile URL if desired.
 - **GitHub:** confirm `socials.github` and the `platform-live-state` repository URL.
 - **Certifications and training:** review the names. Dates and issuers are not
   listed in the CV; add them only when verified. Set `badgeUrl` for each
-  certification with a credential page.
+  certification with a credential page. Training icons are stored in
+  [`public/icons`](public/icons); the Red Hat and Python icons are from
+  [Simple Icons](https://simpleicons.org/) (CC0).
 - **Projects:** confirm the repository URLs, descriptions, and technology tags.
   Add or remove project entries as appropriate.
-- **Experience:** verify the roles, companies, periods, and summaries against
-  your records before publishing.
+- **Experience:** verify the roles, companies, periods, summaries, and
+  `technologies` lists against your records before publishing.
 
 Empty project links appear on the page as a reminder rather than directing
 visitors to a placeholder address.

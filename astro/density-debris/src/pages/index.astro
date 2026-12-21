@@ -75,6 +75,9 @@ const monogram = profile.name
                 <h3>{job.role}</h3>
                 <p class="company">{job.company}</p>
                 <p class="body-copy">{job.summary}</p>
+                <ul class="tags experience-tags" aria-label="Technologies">
+                  {job.technologies.map((technology) => <li>{technology}</li>)}
+                </ul>
               </div>
               <span class="card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             </article>
@@ -107,7 +110,12 @@ const monogram = profile.name
         <div class="training-group">
           <h3 class="training-title">Training</h3>
           <ul class="training-list">
-            {profile.trainings.map((training) => <li>{training}</li>)}
+            {profile.trainings.map((training) => (
+              <li>
+                <img src={`${import.meta.env.BASE_URL}icons/${training.icon}`} alt="" width="32" height="32" loading="lazy" />
+                <span>{training.name}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -119,9 +127,16 @@ const monogram = profile.name
         </div>
         <div class="skills-panel">
           <p class="terminal-label"><span aria-hidden="true">$</span> cat skills.txt</p>
-          <ul class="skills">
-            {profile.skills.map((skill) => <li>{skill}</li>)}
-          </ul>
+          <div class="skills-groups">
+            {profile.skills.map((group) => (
+              <section class="skills-group" aria-label={group.category}>
+                <h3>{group.category}</h3>
+                <ul class="skills">
+                  {group.items.map((skill) => <li>{skill}</li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
       </section>
 
