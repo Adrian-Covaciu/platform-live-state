@@ -42,6 +42,20 @@ directory, install dependencies with `npm install`, start a local server with
 site is in `dist/`; upload that directory to a static hosting provider or
 configure the provider to run the build and publish `dist/`.
 
+### Docker
+
+From this directory, build and run the production image:
+
+```bash
+docker build -t density-debris .
+docker run --rm -p 127.0.0.1:8080:8080 density-debris
+```
+
+Open `http://localhost:8080`. The build stage generates the static site; the
+runtime stage serves it with unprivileged Nginx on port 8080. For deployment,
+publish the image to a registry and configure your ingress or reverse proxy to
+forward to port 8080 and terminate HTTPS.
+
 Choose a domain and configure it with your hosting provider if you want a
 custom address. No hosting provider, domain, or deployment pipeline is
 configured by this project. If publishing under a URL subpath rather than the
