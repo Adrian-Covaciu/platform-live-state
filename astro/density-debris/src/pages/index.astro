@@ -1,0 +1,300 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SocialLink from "../components/SocialLink.astro";
+import { profile } from "../data/profile";
+
+const monogram = profile.name
+  .split(/\s+/)
+  .map((part) => part[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<Layout title={`${profile.name} | ${profile.role}`} description={profile.tagline}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Primary navigation">
+      <a class="wordmark" href="#about" aria-label={`${profile.name} home`}>
+        <span aria-hidden="true">
+          <span class="wordmark-bracket">&lt;</span><span class="wordmark-initials">{monogram}</span><span class="wordmark-bracket">/&gt;</span>
+        </span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation" data-open="false">
+        <li><a href="#about" aria-current="location">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="about" class="hero wrap" aria-labelledby="intro-title">
+      <p class="terminal-line"><span aria-hidden="true">$</span> whoami</p>
+      <p class="availability"><span aria-hidden="true"></span> Open to new projects</p>
+      <h1 id="intro-title">{profile.name}</h1>
+      <p class="role-line">
+        <span aria-hidden="true">&gt;</span>
+        <span class="role-value" aria-live="off">{profile.roleTitles[0]}</span>
+        <span class="cursor" aria-hidden="true">_</span>
+      </p>
+      <p class="intro">{profile.tagline}</p>
+      <div class="hero-links">
+        <SocialLink variant="social" icon="github" label="GitHub" href={profile.socials.github} external />
+        <SocialLink variant="social" icon="linkedin" label="LinkedIn" href={profile.socials.linkedin} external />
+        <SocialLink variant="social" icon="email" label="Email" href={`mailto:${profile.socials.email}`} />
+        <SocialLink variant="social" icon="cloud" label="Cloud Lab" href={profile.socials.homepage} external />
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <p class="section-index">01 / Career</p>
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <div class="experience-list">
+          {profile.experience.map((job, index) => (
+            <article class="experience-card">
+              <p class="period">{job.period}</p>
+              <div class="experience-detail">
+                <h3>{job.role}</h3>
+                <p class="company">{job.company}</p>
+                <p class="body-copy">{job.summary}</p>
+                <ul class="tags experience-tags" aria-label="Technologies">
+                  {job.technologies.map((technology) => <li>{technology}</li>)}
+                </ul>
+              </div>
+              <span class="card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="certifications" class="section" aria-labelledby="certifications-title">
+        <div class="section-heading">
+          <p class="section-index">02 / Learning</p>
+          <h2 id="certifications-title">Certifications <span>&amp;</span> Training</h2>
+        </div>
+        <div class="education-list">
+          {profile.certifications.map((cert) => (
+            <article class="education-card">
+              <div>
+                {(cert.date || cert.issuer) && (
+                  <p class="period">{[cert.date, cert.issuer].filter((value) => value).join(" / ")}</p>
+                )}
+                <h3>{cert.name}</h3>
+              </div>
+              {cert.badgeUrl && (
+                <a class="text-link" href={cert.badgeUrl} target="_blank" rel="noopener noreferrer">
+                  View credential <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+        <div class="training-group">
+          <h3 class="training-title">Training</h3>
+          <ul class="training-list">
+            {profile.trainings.map((training) => (
+              <li>
+                <img src={`${import.meta.env.BASE_URL}icons/${training.icon}`} alt="" width="32" height="32" loading="lazy" />
+                <span>{training.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="section-index">03 / Toolkit</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-panel">
+          <p class="terminal-label"><span aria-hidden="true">$</span> cat skills.txt</p>
+          <div class="skills-groups">
+            {profile.skills.map((group) => (
+              <section class="skills-group" aria-label={group.category}>
+                <h3>{group.category}</h3>
+                <ul class="skills">
+                  {group.items.map((skill) => <li>{skill}</li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="section-index">04 / Selected work</p>
+          <h2 id="projects-title">Projects</h2>
+          <a class="text-link section-action" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
+            More on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-grid">
+          {profile.repositories.map((repo, index) => (
+            <article class="project-card">
+              <div class="project-topline">
+                <span class="terminal-label">PROJECT_{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <h3>{repo.name}</h3>
+              <p class="body-copy">{repo.description}</p>
+              <ul class="tags" aria-label="Technologies">
+                {repo.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+              {repo.url ? (
+                <a class="repo-button" href={repo.url} target="_blank" rel="noopener noreferrer">
+                  View repository <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span class="missing-link">Project link needed</span>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+        <p class="section-index">05 / Get in touch</p>
+        <h2 id="contact-title">Let’s build<br /><span>something useful.</span></h2>
+        <p class="body-copy">I build reliable infrastructure and platform workflows. Get in touch or explore my work.</p>
+        <SocialLink variant="contact" icon="linkedin" label="LinkedIn" href={profile.socials.linkedin} external />
+        <SocialLink variant="contact" icon="email" label="Email" href={`mailto:${profile.socials.email}`} />
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a class="wordmark" href="#about" aria-label={`${profile.name} back to top`}>
+        <span aria-hidden="true">
+          <span class="wordmark-bracket">&lt;</span><span class="wordmark-initials">{monogram}</span><span class="wordmark-bracket">/&gt;</span>
+        </span>
+      </a>
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <p class="built-with">Built with <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a></p>
+      <a class="back-to-top" href="#about">Back to top ↑</a>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  import { profile } from "../data/profile";
+
+  const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = document.querySelector<HTMLElement>("#primary-navigation");
+  const roleValue = document.querySelector<HTMLElement>(".role-value");
+
+  if (menuButton && navigation) {
+    document.documentElement.classList.add("js");
+
+    const sectionLinks = Array.from(
+      navigation.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
+    );
+
+    const setActiveLink = (hash: string) => {
+      sectionLinks.forEach((link) => {
+        if (link.hash === hash) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const closeMenu = () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      navigation.dataset.open = "false";
+    };
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.dataset.open = String(!isExpanded);
+    });
+
+    sectionLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        closeMenu();
+        setActiveLink(link.hash);
+      });
+    });
+
+    const sections = sectionLinks
+      .map((link) => document.querySelector<HTMLElement>(link.hash))
+      .filter((section): section is HTMLElement => section !== null);
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const currentSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+        if (currentSection) {
+          setActiveLink(`#${currentSection.target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  if (
+    roleValue &&
+    profile.roleTitles.length > 1 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const scrambleCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijlmnopqrstuvwxyz0123456789!@#$%";
+    const scrambleDuration = 1200;
+    const titlePause = 1500;
+    let titleIndex = 0;
+
+    const showNextTitle = () => {
+      titleIndex = (titleIndex + 1) % profile.roleTitles.length;
+      const nextTitle = profile.roleTitles[titleIndex];
+      const startedAt = performance.now();
+
+      const updateTitle = (now: number) => {
+        const progress = Math.min((now - startedAt) / scrambleDuration, 1);
+        const revealedCharacters = Math.floor(progress * nextTitle.length);
+
+        roleValue.textContent = Array.from(nextTitle, (character, index) => {
+          if (index < revealedCharacters || /[\s&]/u.test(character)) {
+            return character;
+          }
+
+          const randomIndex = Math.floor(Math.random() * scrambleCharacters.length);
+          return scrambleCharacters[randomIndex] ?? character;
+        }).join("");
+
+        if (progress < 1) {
+          requestAnimationFrame(updateTitle);
+        } else {
+          roleValue.textContent = nextTitle;
+          window.setTimeout(showNextTitle, titlePause);
+        }
+      };
+
+      requestAnimationFrame(updateTitle);
+    };
+
+    window.setTimeout(showNextTitle, titlePause);
+  }
+</script>
